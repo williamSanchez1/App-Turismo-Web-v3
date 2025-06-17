@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>Enviar Notificación</h2>
+<mat-dialog-content>
+  <form>
+    <p>¿Qué mensaje deseas enviar al usuario?</p>
+    <textarea rows="5" cols="30" [(ngModel)]="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="onEnviar()" [disabled]="!mensaje.trim()">
+    Enviar
+  </button>
+</mat-dialog-actions>

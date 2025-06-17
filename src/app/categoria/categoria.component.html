@@ -1,0 +1,42 @@
+<div class="categorias-container">
+  <h2>Administrar Categorías</h2>
+  <button mat-raised-button color="primary" (click)="abrirModalCrear()">
+    Agregar Categoría
+  </button>
+
+  <div class="table-responsive">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Padre</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let elemento of categorias">
+          <td>{{ elemento.catid }}</td>
+          <td>{{ elemento.catnombre }}</td>
+          <td>{{ elemento.cat_tipo }}</td>
+          <td>{{ elemento.catid_padre ? 'ID ' + elemento.catid_padre : '-' }}</td>
+          <td>
+            <span [class.activo]="elemento.catestado" [class.inactivo]="!elemento.catestado">
+              {{ elemento.catestado ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>
+            <button mat-icon-button class="boton-editar" (click)="abrirModalEditar(elemento)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button class="boton-eliminar" (click)="eliminarCategoria(elemento)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

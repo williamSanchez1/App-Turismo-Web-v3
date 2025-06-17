@@ -1,0 +1,51 @@
+<div class="container mt-4">
+  <h2>Reseñas Pendientes</h2>
+
+  <!-- Mensajes -->
+  <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+  <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+
+  <!-- Contenedor de tarjetas -->
+  <div class="cards-container">
+    <div class="card" *ngFor="let calificacion of calificaciones">
+      <div class="card-header">
+        <span><strong>ID de Reseña:</strong> {{ calificacion.calid }}</span>
+        <span class="date">{{ calificacion.califecha | date:'short' }}</span>
+      </div>
+
+      <div class="card-body">
+        <p><strong>Lugar Turístico:</strong> {{ calificacion.lugar }}</p>
+        <p><strong>Usuario:</strong> {{ calificacion.usuario }}</p>
+
+        <div class="rating-stars">
+          <i *ngFor="let star of getStars(calificacion.calipuntaje)"
+             [class.filled-star]="star.filled"
+             class="star-icon">★</i>
+        </div>
+
+        <p class="comment"><strong>Comentario:</strong> {{ calificacion.calicomentario }}</p>
+      </div>
+
+      <div class="card-footer">
+  <!-- Botón Aprobar -->
+  <button class="btn btn-approve" (click)="aceptarRese(calificacion.calid)">
+    Aprobar
+  </button>
+
+  <!-- Botón Rechazar con campo para motivo -->
+  <div class="reject-section">
+    <input
+      type="text"
+      placeholder="Razón del rechazo"
+      [(ngModel)]="motivoRechazo[calificacion.calid]"
+      name="razon_{{ calificacion.calid }}"
+      class="form-control reject-input"
+    />
+    <button class="btn btn-reject" (click)="rechazarRese(calificacion.calid)">
+      Rechazar
+    </button>
+  </div>
+</div>
+    </div>
+  </div>
+</div>

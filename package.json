@@ -10,13 +10,23 @@
   },
   "private": true,
   "dependencies": {
+    "@angular/cdk": "^19.2.14",
     "@angular/common": "^19.2.0",
     "@angular/compiler": "^19.2.0",
     "@angular/core": "^19.2.0",
     "@angular/forms": "^19.2.0",
+    "@angular/google-maps": "^19.2.14",
+    "@angular/material": "^19.2.14",
     "@angular/platform-browser": "^19.2.0",
     "@angular/platform-browser-dynamic": "^19.2.0",
     "@angular/router": "^19.2.0",
+    "@ionic/angular": "^8.6.0",
+    "@ngneat/tailwind": "^7.0.3",
+    "chart.js": "^4.4.9",
+    "jwt-decode": "^4.0.0",
+    "moment": "^2.30.1",
+    "primeicons": "^7.0.0",
+    "primeng": "^19.1.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
@@ -33,5 +43,10 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.7.2"
-  }
+  },
+  "description": "This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.8.",
+  "main": "src/main.ts",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

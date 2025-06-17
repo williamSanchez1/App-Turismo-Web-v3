@@ -1,0 +1,178 @@
+/* Contenedor principal */
+.multimedia-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Cada item multimedia */
+.multimedia-item {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.multimedia-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Título del lugar */
+.media-header {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.75rem;
+}
+
+/* Información adicional */
+.media-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.media-preview {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Previsualización de imagen o video */
+.preview-content {
+  margin-bottom: 1rem;
+}
+
+.preview-content img,
+.preview-content video {
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.preview-content img:hover,
+.preview-content video:hover {
+  transform: scale(1.05);
+}
+
+/* Botones de acción */
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s ease;
+}
+
+.approve-btn {
+  background-color: #28a745; /* Verde Bootstrap */
+  color: white;
+
+  &:hover {
+    background-color: #218838;
+  }
+}
+
+.reject-btn {
+  background-color: #dc3545; /* Rojo Bootstrap */
+  color: white;
+
+  &:hover {
+    background-color: #c82333;
+  }
+}
+
+.submit-btn {
+  background-color: #007bff; /* Azul Bootstrap */
+  color: white;
+
+  &:hover {
+    background-color: #0069d9;
+  }
+}
+
+/* Campo de motivo de rechazo */
+.motivo-rechazo {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #fff3cd;
+  border: 1px solid #ffeb3b;
+  border-radius: 4px;
+}
+
+.motivo-rechazo label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.motivo-rechazo input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+/* Estados de carga y error */
+.loading,
+.error {
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.loading {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Paginación */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #0069d9;
+}
+
+.pagination button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}

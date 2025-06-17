@@ -1,0 +1,28 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+mat-sidenav {
+  transition: width 0.3s ease;
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  background-color: #5f5e5e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  width: 14%;
+}
+
+mat-sidenav-content {
+  padding: 20px;
+
+  // Fondo aplicado solo al contenido (derecha del menú)
+  background-image: url('../assets/alley-89197_1920.jpg'); // Cambia por tu ruta
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .content {
+    margin-top: 20px;
+  }
+}

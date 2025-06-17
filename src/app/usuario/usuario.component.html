@@ -1,0 +1,43 @@
+<div class="usuarios-container">
+  <h2>Administrar Lista de Usuarios</h2>
+ <!-- Botón para notificar a todos -->
+ <div class="acciones-top">
+  <button mat-raised-button color="accent" (click)="abrirModalNotificarATodos()">
+    🔔 Notificar a Todos
+  </button>
+</div>
+  <div class="grid-container">
+    @for (usuario of usuarios; track $index) {
+      <mat-card class="user-card">
+        <mat-card-header>
+          <mat-card-title>{{ "Usuario: " + usuario.usernombre }}</mat-card-title>
+          <mat-card-subtitle>
+            {{ "Nombre - Apellido: " + usuario.pernombre + " " + usuario.perapellido }}
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p><strong>ID: </strong> {{ usuario.userid }}</p>
+
+          <p><strong>Cédula:</strong> {{ usuario.percedula }}</p>
+          <p><strong>Teléfono:</strong> {{ usuario.pertelefono }}</p>
+          <p><strong>Email:</strong> {{ usuario.percorreo }}</p>
+          <p><strong>Rol:</strong> {{ usuario.rolnombre }}</p>
+          <p><strong>Estado:</strong>
+            <span [class.active]="usuario.user_estado" class="estado-badge">
+              {{ usuario.user_estado ? 'Activo' : 'Inactivo' }}
+            </span>
+          </p>
+        </mat-card-content>
+
+        <!-- Acciones -->
+        <mat-card-actions align="end">
+
+          <button mat-button color="primary" (click)="abrirModalCambiarRol(usuario)">Cambiar Rol</button>
+          <button mat-button color="warn" (click)="abrirModal(usuario.userid)">Notificar</button>
+
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+</div>

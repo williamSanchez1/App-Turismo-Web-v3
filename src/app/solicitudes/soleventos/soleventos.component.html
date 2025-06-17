@@ -1,0 +1,59 @@
+<div class="admin-container">
+  <h1>Eventos Pendientes</h1>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Cargando eventos...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !isLoading" class="error">
+    <p>Ocurrió un problema al cargar los eventos.</p>
+  </div>
+
+  <!-- Lista de cartas -->
+  <div *ngIf="!isLoading && !error && eventos.length > 0; else noEventos" class="eventos-cards">
+    <div class="evento-card" *ngFor="let evento of eventos">
+      <div class="card-header">
+        <h3>{{ evento.eve_nombre }}</h3>
+        <span class="estado-tag">Estado: {{ evento.eve_estado | titlecase }}</span>
+      </div>
+
+      <div class="card-body">
+        <p><strong>Lugar Turístico:</strong> {{ evento.lututitulo }}</p>
+        <p><strong>Descripción:</strong> {{ evento.eve_descripcion }}</p>
+        <p><strong>Fecha Inicio:</strong> {{ evento.eve_fechainicio | date:'yyyy-MM-dd' }}</p>
+        <p><strong>Fecha Fin:</strong> {{ evento.eve_fechafin | date:'yyyy-MM-dd' }}</p>
+        <p><strong>Hora Inicio:</strong> {{ evento.eve_hora_inicio }}</p>
+        <p><strong>Hora Fin:</strong> {{ evento.eve_hora_fin }}</p>
+
+        <div class="acciones">
+          <button (click)="aprobar(evento)" class="btn btn-success">Aprobar</button>
+          &nbsp;
+          <button (click)="mostrarInputRechazo(evento.eve_id)" class="btn btn-danger">Rechazar</button>
+        </div>
+
+        <!-- Campo de motivo de rechazo -->
+        <div *ngIf="eventoARechazarId === evento.eve_id" class="motivo-rechazo">
+          <label for="motivo">Escribe el motivo:</label>
+          <input type="text" [(ngModel)]="rechazarMotivo" placeholder="Motivo del rechazo" />
+
+          <button
+            (click)="enviarRechazo(evento)"
+            [disabled]="!rechazarMotivo.trim()"
+            class="btn btn-sm btn-primary"
+          >
+            Enviar Motivo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sin eventos -->
+  <ng-template #noEventos>
+    <div class="no-data">
+      <p>No hay eventos pendientes por revisar.</p>
+    </div>
+  </ng-template>
+</div>

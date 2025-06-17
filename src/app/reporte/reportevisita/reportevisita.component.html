@@ -1,0 +1,29 @@
+<div class="container">
+  <h2>Lugares Turísticos Populares por Visitas</h2>
+
+  <!-- Botón para ver gráfico -->
+  <div style="margin-bottom: 20px;">
+    <button mat-raised-button class="boton-grafico" (click)="abrirGrafico()" *ngIf="dataSource.length > 0">
+      <mat-icon>bar_chart</mat-icon> Ver Gráfico
+    </button>
+  </div>
+  <!-- Tabla de datos -->
+  <div class="table-responsive">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Nombre del Lugar</th>
+          <th>Visitas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let elemento of dataSource">
+          <td>{{ elemento.lututitulo }}</td>
+          <td>{{ elemento.visitas }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+</div>

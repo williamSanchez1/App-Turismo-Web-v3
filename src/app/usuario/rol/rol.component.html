@@ -1,0 +1,35 @@
+<h2 mat-dialog-title>Cambiar Rol</h2>
+
+<mat-dialog-content class="mat-typography">
+  <p><strong>Usuario:</strong> {{ data.usernombre }}</p>
+  <p><strong>Rol actual:</strong> {{ data.rolnombre || 'Sin rol asignado' }}</p>
+
+  <hr style="margin: 16px 0;" />
+
+  <form (ngSubmit)="guardar()" style="width: 100%;">
+    <!-- Selector de rol -->
+    <div class="form-control">
+      <label for="rol-select">Selecciona un nuevo rol</label>
+      <!-- Solo usamos el select con matSelect -->
+      <select id="rol-select" matSelect required [(ngModel)]="selectedRolId" name="rolid">
+        @for (rol of data.roles; track $index) {
+          <option [value]="rol.rolid">{{ rol.rolnombre }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Botones -->
+    <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+      <button type="button" mat-button color="warn" (click)="cancelar()">Cancelar</button>
+      <button
+        type="submit"
+        mat-raised-button
+        color="primary"
+        [disabled]="!selectedRolId"
+        style="margin-left: 8px;"
+      >
+        Guardar Cambios
+      </button>
+    </div>
+  </form>
+</mat-dialog-content>

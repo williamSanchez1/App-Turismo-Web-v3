@@ -1,0 +1,123 @@
+<div class="categorias-container">
+  <h2>Noticias Vigentes</h2>
+
+  <button mat-raised-button color="primary" class="btn-crear-noticia" (click)="abrirModalCrear()">
+    <mat-icon>add</mat-icon>
+    Crear Noticia
+  </button>
+
+  <div class="table-responsive">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Descripción</th>
+          <th>Fecha Publicación</th>
+          <th>Fecha Inicio</th>
+          <th>Fecha Fin</th>
+          <th>Ubicación</th>
+          <th>Categorías</th>
+          <th>Multimedia</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let noticia of paginatedNoticias">
+          <td>{{ noticia.noti_id }}</td>
+          <td>{{ noticia.noti_titulo }}</td>
+          <td>{{ noticia.noti_descripcion }}</td>
+          <td>{{ noticia.noti_fecha_publicacion | date }}</td>
+          <td>{{ noticia.noti_fecha_inicio | date }}</td>
+          <td>{{ noticia.noti_fecha_fin | date }}</td>
+
+          <!-- Ubicación -->
+          <td>
+            <button *ngIf="noticia.geolatitud && noticia.geolongitud"
+                    mat-icon-button
+                    (click)="mostrarMapa(noticia)">
+              <mat-icon>location_on</mat-icon>
+            </button>
+            <span *ngIf="!(noticia.geolatitud && noticia.geolongitud)">Sin ubicación</span>
+          </td>
+
+          <!-- Categorías -->
+          <td>
+            <ul class="list-unstyled" *ngIf="noticia.categorias?.length">
+              <li *ngFor="let categoria of noticia.categorias">
+                {{ categoria.catnombre }}
+              </li>
+            </ul>
+            <span *ngIf="!noticia.categorias?.length">Sin categorías</span>
+          </td>
+
+          <!-- Multimedia -->
+         <!-- Multimedia -->
+<td>
+  <ul class="list-unstyled" *ngIf="noticia.multimedia?.length">
+    <li *ngFor="let media of noticia.multimedia">
+
+      <!-- Imagen -->
+      <div *ngIf="media.mul_tipo === 'imagen'">
+        <img [src]="getFullImageUrl(media.mul_url)"
+             alt="Imagen de noticia"
+             width="50"
+             style="cursor: pointer;"
+             (click)="abrirVistaPrevia(getFullImageUrl(media.mul_url))" />
+      </div>
+
+      <!-- Video -->
+      <div *ngIf="media.mul_tipo === 'video'">
+        <mat-icon (click)="abrirVistaPrevia(getFullImageUrl(media.mul_url))">ondemand_video</mat-icon>
+      </div>
+
+      <!-- PDF -->
+      <div *ngIf="media.mul_tipo === 'pdf'">
+        <mat-icon (click)="abrirVistaPrevia(getFullImageUrl(media.mul_url))">picture_as_pdf</mat-icon>
+      </div>
+
+      <!-- Otros archivos -->
+      <div *ngIf="media.mul_tipo !== 'imagen' && media.mul_tipo !== 'video' && media.mul_tipo !== 'pdf'">
+        <mat-icon (click)="abrirVistaPrevia(getFullImageUrl(media.mul_url))">insert_drive_file</mat-icon>
+      </div>
+
+    </li>
+  </ul>
+  <span *ngIf="!noticia.multimedia?.length">Sin multimedia</span>
+</td>
+          <!-- Estado -->
+          <td>
+            <span [ngClass]="{
+              'activo': noticia.estado_vigencia === 'activa',
+              'vencida': noticia.estado_vigencia === 'vencida',
+              'proxima': noticia.estado_vigencia === 'próxima_a_vencer',
+              'inactiva': noticia.estado_vigencia === 'inactiva'
+            }">
+              {{ noticia.estado_vigencia }}
+            </span>
+          </td>
+
+          <!-- Acciones -->
+          <td>
+            <button mat-icon-button class="boton-editar" (click)="editar(noticia)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="Desactivar(noticia)">
+              <mat-icon>cancel</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="eliminarDefinitivo(noticia)">
+              <mat-icon>delete_forever</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- Botones de paginación -->
+    <mat-paginator [length]="noticias.length"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[20]"
+    (page)="onPageChange($event)">
+</mat-paginator>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="container">
+  <h2>Reporte de Promedio de Calificaciones</h2>
+
+  <div style="margin-bottom: 20px;">
+    <button mat-raised-button class="boton-grafico" (click)="abrirGrafico()">
+      <mat-icon>bar_chart</mat-icon> Ver Gráfico
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Nombre del Lugar</th>
+          <th>Promedio</th>
+          <th>Total Calificaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let elemento of reporteCalificaciones">
+          <td>{{ elemento.lututitulo }}</td>
+          <td>{{ elemento.promedio_calificaciones }}</td>
+          <td>{{ elemento.total_calificaciones }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+</div>

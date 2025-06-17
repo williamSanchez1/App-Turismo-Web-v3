@@ -1,0 +1,51 @@
+.container {
+  margin-top: 30px;
+}
+
+.alert {
+  margin-bottom: 20px;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+
+  thead {
+    background-color: #1565c0;
+    color: white;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+    color: black;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.3s ease;
+  }
+
+  tbody tr:hover {
+    background-color: #f1f9ff;
+  }
+
+  .active-row {
+    background-color: #e3f2fd !important;
+    font-weight: bold;
+  }
+
+  button {
+    margin-right: 4px;
+  }
+}

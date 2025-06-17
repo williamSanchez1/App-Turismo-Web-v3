@@ -1,0 +1,91 @@
+<h2>Multimedia Pendiente</h2>
+
+<div *ngIf="loading" class="loading">Cargando...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div class="multimedia-list">
+  <div class="multimedia-item" *ngFor="let media of multimedias">
+
+    <div class="media-header">
+      <strong>Lugar Turístico:</strong> {{ media.lugar_nombre }}
+    </div>
+
+    <div class="media-info">
+      <div class="media-preview">
+        <strong>Fecha de solicitud:</strong> {{ getFormattedDate(media.fecha_creacion) }}
+      </div>
+      <div class="media-preview">
+        <strong>Hora de solicitud:</strong> {{ getFormattedTime(media.fecha_creacion) }}
+      </div>
+      <div class="media-preview">
+        <strong>Tipo de archivo:</strong> {{ media.mul_tipo }}
+      </div>
+    </div>
+
+    <div class="preview-content">
+      <!-- Imagen -->
+      <img
+        [src]="getMediaUrl(media.mul_url)"
+        alt="Previsualización"
+        width="150"
+        (click)="abrirEnNuevaVentana(getMediaUrl(media.mul_url), 'imagen')"
+        *ngIf="media.mul_tipo === 'imagen'"
+      />
+
+      <!-- Video -->
+      <video
+        [src]="getMediaUrl(media.mul_url)"
+        controls
+        (click)="abrirEnNuevaVentana(getMediaUrl(media.mul_url), 'video')"
+        *ngIf="media.mul_tipo === 'video'"
+        style="width: 300px;">
+        Tu navegador no soporta el elemento video.
+      </video>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="actions">
+      <button class="btn approve-btn" (click)="confirmarAprobacion(media.mul_id)">
+        Aprobar
+      </button>
+
+      <button
+        class="btn reject-btn"
+        (click)="mostrarInputRechazo(media.mul_id)">
+        {{ rechazarMotivoMap.has(media.mul_id) ? 'Cancelar' : 'Rechazar' }}
+      </button>
+    </div>
+
+    <!-- Campo de motivo de rechazo -->
+    <div *ngIf="rechazarMotivoMap.has(media.mul_id)" class="motivo-rechazo">
+      <label for="motivo">Escribe el motivo:</label>
+      <input
+        type="text"
+        [ngModel]="rechazarMotivoMap.get(media.mul_id)"
+        (ngModelChange)="onMotivoRechazoChange(media.mul_id, $event)"
+        placeholder="Motivo del rechazo"
+      />
+
+      <button
+        (click)="confirmarRechazo(media.mul_id)"
+        [disabled]="!rechazarMotivoMap.get(media.mul_id)?.trim()"
+        class="btn submit-btn">
+        Enviar Rechazo
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Paginación -->
+<div class="pagination" *ngIf="totalPaginas > 1">
+  <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 1">
+    Anterior
+  </button>
+
+  <span>Página {{ paginaActual }} de {{ totalPaginas }}</span>
+
+  <button (click)="cambiarPagina(paginaActual + 1)" [disabled]="paginaActual === totalPaginas">
+    Siguiente
+  </button>
+</div>

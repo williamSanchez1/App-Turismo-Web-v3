@@ -1,0 +1,68 @@
+.dialog-content {
+  padding: 1rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.descripcion-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.fecha-container {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.imagenes-section {
+  border-top: 1px solid #ddd;
+  padding-top: 1rem;
+}
+
+.btn-outline-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-outline-primary:hover {
+  background-color: rgba(0, 89, 179, 0.1);
+}
+
+/* Estilos específicos para los botones del diálogo */
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn-guardar {
+  font-weight: 600;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+.btn-guardar[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-cancelar {
+  font-weight: 500;
+  color: #6c757d;
+  transition: color 0.3s ease;
+}
+
+.btn-cancelar:hover {
+  color: #495057;
+}

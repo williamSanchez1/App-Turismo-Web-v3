@@ -1,0 +1,73 @@
+<h2 mat-dialog-title>Detalles de Solicitud</h2>
+
+<mat-dialog-content class="mat-typography">
+  <p><strong>Título:</strong> {{ solicitud.lututitulo }}</p>
+  <div class="categorias">
+    <strong>Categorías:</strong>
+    <div class="chip-container">
+      @for (categoria of solicitud.categorias; track categoria.catid) {
+        <span class="chip">{{ categoria.catnombre   }}</span>
+      }
+    </div>
+  </div>
+
+  <p><strong>Descripción:</strong> {{ solicitud.lutudescripcion }}</p>
+  <p><strong>Propietario:</strong> {{ solicitud.sol_propietario }}</p>
+  <p><strong>Teléfono:</strong> {{ solicitud.sol_telefono }}</p>
+  <p><strong>Correo:</strong> {{ solicitud.sol_correo }}</p>
+
+
+
+
+  <p><strong>Fecha:</strong> {{ solicitud.lutu_fecha | date:'medium' }}</p>
+  <p><strong>Hora:</strong> {{ solicitud.lutuhorainicio }} - {{ solicitud.lutuhorafin }}</p>
+
+  <!-- Mapa -->
+  @if (solicitud.geolatitud && solicitud.geolongitud) {
+    <h4>Ubicación</h4>
+    <google-map
+      [center]="{
+        lat: solicitud.geolatitud,
+        lng: solicitud.geolongitud
+      }"
+      [zoom]="14"
+      style="height: 300px; width: 100%;"
+    >
+      <map-marker
+        [position]="{
+          lat: solicitud.geolatitud,
+          lng: solicitud.geolongitud
+        }"
+      ></map-marker>
+    </google-map>
+  } @else {
+    <p>No se encontró ubicación asociada.</p>
+  }
+
+
+  <!-- Formulario ahora va ABAJO del mapa -->
+  <form (ngSubmit)="onSubmit()" style="margin-top: 20px;">
+    <!-- Selector de acción -->
+    <div class="form-control">
+      <label for="accion-select">Acción</label>
+      <select id="accion-select" required [(ngModel)]="estado" name="estado">
+        <option value="aceptado">Aceptar</option>
+        <option value="rechazado">Rechazar</option>
+      </select>
+    </div>
+
+    <!-- Motivo del rechazo -->
+    @if (estado === 'rechazado') {
+      <div class="form-control">
+        <label for="motivo">Motivo del rechazo</label>
+        <textarea id="motivo" rows="3" required [(ngModel)]="observacion" name="observacion"></textarea>
+      </div>
+    }
+
+    <!-- Botones -->
+    <div style="margin-top: 20px;">
+      <button mat-raised-button color="primary" type="submit">Guardar</button>
+      <button mat-raised-button color="warn" mat-dialog-close style="margin-left: 10px;">Cerrar</button>
+    </div>
+  </form>
+</mat-dialog-content>

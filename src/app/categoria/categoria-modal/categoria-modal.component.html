@@ -1,0 +1,48 @@
+<h2 mat-dialog-title>{{ modo === 'crear' ? 'Crear Categoría' : 'Editar Categoría' }}</h2>
+
+<mat-dialog-content>
+  <form #formCategoria>
+    <!-- Nombre -->
+    <mat-form-field appearance="fill" style="width: 100%">
+      <mat-label>Nombre</mat-label>
+      <input matInput [(ngModel)]="categoria.catnombre" name="catnombre" required>
+    </mat-form-field>
+
+    <!-- Tipo -->
+    <mat-form-field appearance="fill" style="width: 100%">
+      <mat-label>Tipo de Categoría</mat-label>
+      <mat-select [(value)]="categoria.cat_tipo" (selectionChange)="onTipoCambio($event)">
+        <mat-option value="principal">Principal</mat-option>
+        <mat-option value="derivada">Derivada</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Selección de padre (solo si es derivada) -->
+    <div *ngIf="categoria.cat_tipo === 'derivada'" style="margin-top: 16px;">
+      <mat-form-field appearance="fill" style="width: 100%">
+        <mat-label>Categoría Principal</mat-label>
+        <mat-select [(ngModel)]="categoria.catid_padre" name="catid_padre" required>
+          <mat-option *ngFor="let cat of categoriasPrincipales" [value]="cat.catid">
+            {{ cat.catnombre }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+
+    <!-- Estado -->
+    <div style="margin-top: 16px;">
+      <mat-slide-toggle [(ngModel)]="categoria.catestado" name="catestado">
+        Activo
+      </mat-slide-toggle>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="dialogRef.close()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="guardar()" type="button">
+    {{ modo === 'crear' ? 'Guardar' : 'Actualizar' }}
+  </button>
+</mat-dialog-actions>

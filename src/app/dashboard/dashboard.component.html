@@ -1,0 +1,50 @@
+<!-- dashboard.component.html -->
+
+<mat-sidenav-container class="sidenav-container">
+  <!-- Menú lateral -->
+  <mat-sidenav #sidenav mode="side" opened>
+    <mat-toolbar color="primary">
+      <span>Administrador</span>
+    </mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active">Inicio</a>
+      <a mat-list-item routerLink="/dashboard/usuario" routerLinkActive="active">Usuarios</a>
+      <a mat-list-item routerLink="/dashboard/categoria" routerLinkActive="active">Categoria</a>
+      <a mat-list-item (click)="toggleSubmenu()">
+        <mat-icon>bar_chart</mat-icon>
+        <span>Reportes</span>
+      </a>
+      <div class="submenu" style="margin-left: 20px;" *ngIf="mostrarSubmenu">
+        <a mat-list-item routerLink="/dashboard/reporte">Calificaciones</a>
+        <a mat-list-item routerLink="/dashboard/reportevisita">Populares</a>
+      </div>
+      <a mat-list-item routerLink="/dashboard/noticias" routerLinkActive="active">Noticias</a>
+      <a mat-list-item (click)="toggleSubmenu2()">
+        <mat-icon>bar_chart</mat-icon>
+        <span>Solicitudes</span>
+      </a>
+      <div class="submenu" style="margin-left: 20px;" *ngIf="mostrarSubmenu2">
+        <a mat-list-item routerLink="/dashboard/solicitudes" routerLinkActive="active">Lugar Turistico</a>
+        <a mat-list-item routerLink="/dashboard/solmultimedia" routerLinkActive="active">Multimedia</a>
+        <a mat-list-item routerLink="/dashboard/solresenia" routerLinkActive="active">Reseñas</a>
+        <a mat-list-item routerLink="/dashboard/soleventos" routerLinkActive="active">Eventos</a>
+
+      </div>
+      <a mat-list-item routerLink="/dashboard/profile" routerLinkActive="active">Perfil</a>
+
+
+      <a mat-list-item (click)="logout()">Cerrar Sesión</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Contenido dinámico -->
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <span>Bienvenido, {{ user?.usernombre || 'Administrador' }}</span>
+    </mat-toolbar>
+    <div class="content">
+      <!-- Aquí se cargan los componentes hijos -->
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

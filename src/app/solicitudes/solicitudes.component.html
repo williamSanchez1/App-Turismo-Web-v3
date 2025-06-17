@@ -1,0 +1,33 @@
+<div class="container">
+  <h2>Solicitudes Pendientes</h2>
+
+  <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+  <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+
+  <div class="table-responsive">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Usuario</th>
+          <th>Fecha Creación</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let solicitud of solicitudes" [class.active-row]="selectedSolicitud?.solid === solicitud.solid">
+          <td>{{ solicitud.solid }}</td>
+          <td>{{ solicitud.lututitulo }}</td>
+          <td>{{ solicitud.userid || 'N/A' }}</td>
+          <td>{{ solicitud.sol_fecha_creacion | date:'short' }}</td>
+          <td>
+            <button mat-icon-button color="accent" (click)="abrirModal(solicitud)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
