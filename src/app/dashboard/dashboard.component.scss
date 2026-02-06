@@ -17,12 +17,31 @@ mat-sidenav-content {
   padding: 20px;
 
   // Fondo aplicado solo al contenido (derecha del menú)
-  background-image: url('../assets/alley-89197_1920.jpg'); // Cambia por tu ruta
+  background-image: url('../assets/logotipoweb.png'); // Cambia por tu ruta
   background-size: cover;
-  background-position: center;
+  background-position: left center;
   background-repeat: no-repeat;
 
   .content {
     margin-top: 20px;
+  }
+}
+
+// Estilos para el menú lateral
+mat-sidenav {
+  mat-toolbar {
+    background-color: #00148B !important; // Cian para branding
+    color: #FFFF00 !important; // Amarillo para texto
+  }
+
+  mat-nav-list {
+    a[mat-list-item] {
+      color: #FFFF00 !important; // Amarillo para enlaces
+
+      &:hover, &.active {
+        background-color: #FF0000 !important; // Magenta para hover/active
+        color: #000000 !important; // Negro para contraste
+      }
+    }
   }
 }

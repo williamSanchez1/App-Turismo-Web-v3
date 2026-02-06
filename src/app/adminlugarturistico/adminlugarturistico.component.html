@@ -1,0 +1,44 @@
+<!-- adminlugarturistico.component.html -->
+<div *ngIf="loading" class="loading">
+  <div class="spinner"></div>
+  <p>Cargando lugares turísticos...</p>
+</div>
+
+<div *ngIf="!loading" class="lugares-container">
+  <div class="lugar-card" *ngFor="let lugar of lugares">
+    <div class="card-header">
+      <h3 class="titulo">{{ lugar.lututitulo }}</h3>
+      <div class="calificacion-display" *ngIf="lugar.calificacion_admin !== null && lugar.calificacion_admin !== undefined">
+        <span class="calificacion-label">Calificación actual:</span>
+        <span class="stars">{{ renderStars(lugar.calificacion_admin) }}</span>
+        <span class="score">{{ lugar.calificacion_admin }}/5</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <p class="direccion">
+        <span class="icon">📍</span>
+        <strong>Dirección:</strong> {{ lugar.geo_direccion }}
+      </p>
+      <p class="descripcion">{{ lugar.lutudescripcion }}</p>
+    </div>
+
+    <div class="card-footer">
+      <label class="calificacion-label-block">Asignar nueva calificación:</label>
+      <div class="select-wrapper">
+       <select
+          [value]="lugar.calificacion_admin || ''"
+          (change)="onCalificar(lugar.lutuid, $event)"
+          class="calificacion-select"
+        >
+          <option value="">Eliminar Calificación</option>
+          <option value="1">★</option>
+          <option value="2">★★</option>
+          <option value="3">★★★</option>
+          <option value="4">★★★★</option>
+          <option value="5">★★★★★</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>

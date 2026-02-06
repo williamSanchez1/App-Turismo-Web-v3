@@ -1,0 +1,152 @@
+/* adminlugarturistico.component.scss */
+
+.lugares-container {
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.lugar-card {
+  background: #000000; /* Fondo negro */
+  color: #ffffff; /* Texto principal blanco */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  margin-bottom: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.titulo {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ffffff; /* Título blanco */
+  margin: 0;
+}
+
+.calificacion-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.calificacion-label {
+  font-size: 0.875rem;
+  color: #bbbbbb; /* Gris claro para etiquetas secundarias */
+  margin-bottom: 4px;
+}
+
+.stars {
+  font-size: 1.1rem;
+  color: #ffc107; /* Amarillo dorado para estrellas (sigue funcionando en negro) */
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.score {
+  font-weight: 600;
+  color: #4ade80; /* Verde más brillante para contraste en negro (ej. Tailwind green-400) */
+  font-size: 0.95rem;
+}
+
+.card-body {
+  margin-bottom: 16px;
+}
+
+.direccion {
+  margin: 8px 0;
+  font-size: 0.95rem;
+  color: #e0e0e0; /* Gris muy claro */
+}
+
+.icon {
+  margin-right: 6px;
+}
+
+.descripcion {
+  color: #cccccc; /* Gris suave para descripción */
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+
+.card-footer {
+  .calificacion-label-block {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #ffffff; /* Etiqueta en blanco */
+    font-size: 0.95rem;
+  }
+
+  .select-wrapper {
+    position: relative;
+    min-width: 200px;
+    max-width: 300px;
+  }
+
+  .calificacion-select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #444; /* Borde gris oscuro */
+    border-radius: 8px;
+    background-color: #1a1a1a; /* Fondo oscuro pero distinguible */
+    color: #ffffff; /* Texto blanco dentro del select */
+    font-size: 1rem;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6; /* Azul brillante (ej. Tailwind blue-500) */
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+  }
+
+  /* Flecha personalizada */
+  .select-wrapper::after {
+    content: '▼';
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #aaaaaa; /* Gris claro */
+    font-size: 0.7rem;
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 48px 24px;
+  color: #ffffff; /* Texto blanco en loading */
+}
+
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.2); /* Borde tenue */
+  border-top: 3px solid #3b82f6; /* Azul brillante para spinner */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

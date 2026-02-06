@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://tu-backend-url/api'
+  apiUrl: 'https://api.zizsoftoficial.es'
 };

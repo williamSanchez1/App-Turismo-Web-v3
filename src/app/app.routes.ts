@@ -16,6 +16,7 @@ import { SolreseniasComponent } from './solicitudes/solresenias/solresenias.comp
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ProfileComponent } from './profile/profile.component';
 import { SoleventosComponent } from './solicitudes/soleventos/soleventos.component';
+import { AdminlugarturisticoComponent } from './adminlugarturistico/adminlugarturistico.component';
 
 export const routes: Routes = [
   {
@@ -31,6 +32,10 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [AuthGuard],
     children: [
+      {
+        path: 'adminlugarturistico',
+        component: AdminlugarturisticoComponent
+      },
       {
         path: 'solicitudes',
         component: SolicitudesComponent
